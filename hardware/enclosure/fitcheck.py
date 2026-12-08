@@ -94,8 +94,8 @@ def display_module(display):
     parts = E.box(E.DISPLAY_X - 6, E.DISPLAY_X + 6, py - 9, py - 2, zb - d['back_parts'], zb)
     female = header_body(display, zb - E.FEMALE_H, zb)
     tails = pin_row(display, zb - 1.0, z_pcb + tails_above(display)[0])
-    male = header_body(display, -E.BOARD_T - E.MALE_PLASTIC, -E.BOARD_T)
-    pins = pin_row(display, -E.BOARD_T - E.MALE_PLASTIC, E.MALE_LONG - E.BOARD_T)
+    male = header_body(display, 0, E.MALE_PLASTIC)
+    pins = pin_row(display, -E.MALE_SHORT, E.MALE_PLASTIC + E.MALE_LONG)   # short ends 1.4 out of the back
     return {f'{display} glass': glass, f'{display} module': pcb.union(parts),
             f'{display} female header': female, f'{display} header tails': tails,
             f'{display} male header': male, f'{display} male pins': pins}

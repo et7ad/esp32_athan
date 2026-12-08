@@ -62,6 +62,13 @@ font:
     size: 26
     glyphs: "0123456789:-"
 
+# The Wi-Fi setup screen's QR code: the project's Wi-Fi page (setup_url, athan.yaml). LOW lets the library raise the
+# error correction as far as the size allows (29 modules for the default address).
+qr_code:
+  - id: setup_qr
+    value: "${setup_url}"
+    ecc: LOW
+
 script:
   # The screen's level from screen_refresh (athan.yaml): 10-100 % = the panel's contrast (a narrower range than a
   # backlight: the lowest is still readable in a dark room), 0 = the panel off (it keeps its picture; dark also spares
@@ -155,6 +162,16 @@ script:
               d.draw_pixel_at(xs[i], y + h - 2, display::COLOR_OFF);
             }
           };
+          // setup_url as printed on the Wi-Fi setup screen: without "https://" and the last "/" (the QR code holds it all).
+          auto setup_link = []() -> const std::string & {
+            static const std::string link = [] {
+              std::string u = "${setup_url}";
+              if (u.rfind("https://", 0) == 0) u.erase(0, 8);
+              while (!u.empty() && u.back() == '/') u.pop_back();
+              return u;
+            }();
+            return link;
+          };
           // Pop-up over the clock for 2 s after Left/Right (volume) or Down (relay): script show_toast.
           auto draw_toast = [&]() {
             const int k = id(toast_kind);
@@ -184,16 +201,23 @@ script:
           // state, and the page to open (Web Bluetooth: Chrome or Edge, not Safari). The hotspot's name is too wide
           // for this screen; it is in guides/using.md.
           if (!time_ok && !wifi_ok && (id(improv_ble).is_active() || wifi::global_wifi_component->is_ap_active())) {
+            // Right half: the project's Wi-Fi page (setup_url) as a QR code, dark on a lit square (29 modules at 2 px,
+            // a quiet zone of 3 px). Left half (63 px): the Bluetooth state, the same link on two lines, the hotspot.
+            d.filled_rectangle(64, 0, 64, 64);
+            d.qr_code(67, 3, id(setup_qr), display::COLOR_OFF, 2);
             d.print(0, 6, id(font4), TextAlign::BASELINE_LEFT, "WI-FI SETUP");
             const auto st = id(improv_ble).get_improv_state();
-            const char *bt = !id(improv_ble).is_active() ? "BT: starting.."
-                           : st == improv::STATE_AWAITING_AUTHORIZATION ? "BT: press Select"
-                           : st == improv::STATE_AUTHORIZED ? "BT: allowed"
-                           : st == improv::STATE_PROVISIONING ? "BT: joining.." : "BT: on";
-            d.print(0, 20, id(font2), TextAlign::BASELINE_LEFT, bt);
-            d.print(0, 35, id(font2), TextAlign::BASELINE_LEFT, "improv-wifi.com");
-            d.print(0, 45, id(font4), TextAlign::BASELINE_LEFT, "in Chrome or Edge");
-            d.print(0, 60, id(font2), TextAlign::BASELINE_LEFT,
+            const bool ask = id(improv_ble).is_active() && st == improv::STATE_AWAITING_AUTHORIZATION;
+            const char *bt = !id(improv_ble).is_active() ? "BT: wait" : ask ? "Press"
+                           : st == improv::STATE_AUTHORIZED ? "Allowed"
+                           : st == improv::STATE_PROVISIONING ? "Joining" : "BT: on";
+            d.print(0, 21, id(font2), TextAlign::BASELINE_LEFT, bt);
+            if (ask) d.print(0, 35, id(font2), TextAlign::BASELINE_LEFT, "Select");
+            const std::string &link = setup_link();
+            const size_t cut = link.find('/');
+            d.print(0, 45, id(font4), TextAlign::BASELINE_LEFT, link.substr(0, cut).c_str());
+            if (cut != std::string::npos) d.print(0, 54, id(font4), TextAlign::BASELINE_LEFT, link.substr(cut).c_str());
+            d.print(0, 62, id(font4), TextAlign::BASELINE_LEFT,
                     wifi::global_wifi_component->is_ap_active() ? "Hotspot: on" : "Hotspot: soon");
             finish();
             return;

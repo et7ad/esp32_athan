@@ -76,8 +76,8 @@ export function renderChrome() {
       <div><span class="ar" lang="ar">حي على الصلاة</span><b>Athan clock</b>
         <p>An open prayer clock: an ESP32-S3, a small amplifier and a screen, with each mosque's times published here
         on GitHub. Older clocks (version 2, ESP8266) live in <a style="display:inline" href="https://github.com/et7ad/esp_athan">et7ad/esp_athan</a>.</p></div>
-      <div><b>Owners</b><a href="setup.html">Set up a clock</a><a href="use.html">Use it</a><a href="sounds.html">Sounds and radio</a><a href="times.html">Prayer times</a><a href="help.html">Get help</a></div>
-      <div><b>Builders</b><a href="build.html#files">Every file</a><a href="build.html#parts">Parts list</a><a href="build.html#web-flash">Flash from the browser</a><a href="build.html#case">The case</a><a href="own-data.html">Your own mosque data</a></div>
+      <div><b>Owners</b><a href="setup.html">Set up a clock</a><a href="tools.html#wifi">Wi-Fi over Bluetooth</a><a href="use.html">Use it</a><a href="sounds.html">Sounds and radio</a><a href="times.html">Prayer times</a><a href="help.html">Get help</a></div>
+      <div><b>Builders</b><a href="build.html#files">Every file</a><a href="build.html#parts">Parts list</a><a href="build.html#schematic">The schematic</a><a href="tools.html#install">Install firmware from the browser</a><a href="build.html#case">The case</a><a href="own-data.html">Your own mosque data</a></div>
       <div><b>Project</b><a href="read.html">Guides</a><a href="${GITHUB}">The project on GitHub</a><a href="${GITHUB}/releases">Firmware releases</a><a href="${GITHUB}/issues/new?template=mosque.yml">Ask for your mosque</a><a href="${blob('LICENSE')}">MIT license</a></div>
     </div>`;
   }

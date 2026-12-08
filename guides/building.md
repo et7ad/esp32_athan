@@ -20,7 +20,7 @@ board's design (circuit, pin map, parts list) is in [HARDWARE.md](../HARDWARE.md
 | MAX98357A amplifier (MAX98357AETE+T, LCSC C910544) | Turns the I2S audio into up to 3 W for the speaker |
 | A display: a 1.3" 128×64 I2C OLED (SH1106 or SSD1306), or a 1.54" 240×240 ST7789 IPS colour screen | One or the other; the firmware is built for the one you fit |
 | 5-way switch, 10 × 10 mm through-hole (Alps SKQUCAA010 or a copy, sold as "5-way switch 10*10*10 mm") | Up, Down, Left, Right and a centre push |
-| A 40 mm round 4 Ω 3 W speaker | The case holds a 40 mm speaker up to 16.5 mm deep (18.5 mm with the TFT) |
+| A 40 mm round 4 Ω 3 W speaker | The case holds a 40 mm speaker up to 18.7 mm deep (20.7 mm with the TFT) |
 | Two 2.54 mm headers, 4 pins (OLED) or 8 pins (TFT): a standard male header and an 8.5 mm female header | The male one goes on the board, the female one on the display, which plugs onto the board as the case closes |
 | The case: three printed parts, and 6 × M3 × 16 countersunk screws for extra hold | [hardware/enclosure/README.md](../hardware/enclosure/README.md) |
 | USB-C receptacle (6-pin, power only), AMS1117-3.3 regulator, resistors and capacitors | The full list is in [HARDWARE.md](../HARDWARE.md) section 7. The board also takes a 5 V barrel jack, a fallback for a broken USB-C that the case has no room for |
@@ -171,15 +171,20 @@ The log comes out on the same adapter (UART0, J6 pins 4 and 5): `./build_firmwar
 ### Without building: a release, flashed from the browser
 
 Each GitHub Release carries a ready-made factory file for each screen: `athan-v3-tft-<version>.factory.bin` for the
-colour screen and `athan-v3-<version>.factory.bin` for the OLED. [ESPHome Web](https://web.esphome.io) flashes one
-from Chrome or Edge on a computer, with nothing to install:
+colour screen and `athan-v3-<version>.factory.bin` for the OLED (after your own build, the same files are in
+`firmware/binaries/`). The project website's [Clock tools](https://et7ad.github.io/esp32_athan/tools.html#install) page flashes one from Chrome or Edge on a
+computer, with nothing to install. It is [ESP Web Tools](https://github.com/esphome/esp-web-tools), ESPHome's own
+installer, kept on the website (`docs/assets/vendor/`):
 
 1. Download the factory file for your screen from the
    [Releases page](https://github.com/et7ad/esp32_athan/releases).
 2. Connect the clock as for the first flash above: the adapter on J6 with the jumper on pins 1 and 2 (or the press-in
    programmer), or a DevKitC's USB.
-3. Open <https://web.esphome.io>, press **Connect**, and choose the adapter's port.
-4. Choose **Install** and pick the factory file. When it is done, remove the jumper and power the clock from its USB-C.
+3. Open [Clock tools](https://et7ad.github.io/esp32_athan/tools.html#install) and choose the factory file: the page says which version and screen it is for.
+4. Press **Connect and install**, choose the adapter's port, then **Install**. When it is done, remove the jumper and
+   power the clock from its USB-C.
+
+The same page reads the clock's logs over J6 (without the jumper): **Logs & Console** instead of Install.
 
 The factory file writes the whole flash, so the clock starts afresh, Wi-Fi and settings included.
 
@@ -214,7 +219,7 @@ The KiCad project is in `hardware/pcb/`. The board is 59.6 × 50 mm, with two la
 hand.
 
 - **The front** (the side you look at) carries the header for one display (the TFT or the OLED, which plugs onto it
-  9.3 mm above the board, so the small parts fit under it), the 5-way switch, the status LED, the USB-C, and the
+  11.5 mm above the board, so the small parts fit under it), the 5-way switch, the status LED, the USB-C, and the
   screw terminals for the speaker and the relay. The USB-C can go on the back instead: its pads are on both sides.
 - **The back** carries the ESP32 module (its antenna at the bottom edge, with no copper under it), the amplifier,
   the regulator and the small parts.
@@ -238,8 +243,8 @@ or ENIG (ENIG makes the amplifier's small pads easier to solder). The parts and 
 - Then the front: the switch, the terminals, the LED and the large capacitor C1 (at most 10.5 mm tall, for the case).
   The barrel jack J2 stays off a board that goes in the case.
 - The USB-C J1 goes on either side; the case has a back for each.
-- The display's header: a male header pushed in from the back at DS1 (OLED) or DS2 (TFT), soldered on the front,
-  its short ends cut off under the plastic. The display gets the matching female header and clicks into the case's
+- The display's header: a male header fitted the usual way at DS1 (OLED) or DS2 (TFT), its plastic on the front and
+  its long pins up, soldered on the back. The display gets the matching female header and clicks into the case's
   front; it plugs onto the board as the case closes. With the TFT, J6 sits under the display: leave it without a
   header and flash with the press-in programmer (section 4).
 
@@ -274,11 +279,14 @@ behind these checks are listed in [DEVELOPER.md](../DEVELOPER.md) section 11; th
 
 1. **Size.** The firmware fits its 0x360000-byte app slots (`firmware/partitions.csv`; it is about 1.8 MB).
 2. **Wi-Fi setup, both ways** (using.md section 1):
-   - Bluetooth from Chrome on Android (improv-wifi.com) and from the Home Assistant app. The Select confirmation
+   - Bluetooth from Chrome on Android (the website's Clock tools page) and from the Home Assistant app. The Select confirmation
      works, and Bluetooth turns off after joining.
    - The hotspot from an iPhone. It appears after 3 minutes.
    - A new clock and a clock whose saved network went away both reach setup (Bluetooth after 15 s). When the saved
      network returns, the clock reconnects by itself.
+   - At every start the LED flashes short, short, long (about 1 s), also with no display plugged in.
+   - The LED is solid while setup waits for Select and goes off once the clock has joined, whichever way it joined
+     (Bluetooth, the hotspot, or the saved network coming back during setup).
    - Enough free internal memory with Bluetooth and the hotspot on and a stored athan playing.
 3. **Downloads.** Each sound downloads from the list. A sound stays as it was after: pulling the network halfway,
    a file over the size limit (3 MB, tick 0.4 MB), a file over the length limit (5 min, tick 1 min), and a file

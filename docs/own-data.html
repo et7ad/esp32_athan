@@ -165,7 +165,9 @@ select:
           <p><strong>Change <code>update_manifest</code> too.</strong> A clock that still looks for the project's
             updates would install the project's firmware, which reads the project's data again.</p></div>
         <p>Everything else stays as it is. Your encryption key, if you made one, goes in the <code>api:</code> and
-          <code>ota:</code> sections as for any build.</p>
+          <code>ota:</code> sections as for any build. The Wi-Fi setup screen's QR code (<code>setup_url</code>) can stay:
+          this website's Wi-Fi page sets up any clock. If you publish your own copy of the website, point it at your
+          <code>wifi/</code> page instead.</p>
       </section>
 
       <section class="chapter" id="flash" aria-labelledby="h-flash">
@@ -178,7 +180,7 @@ select:
           <li>A clock already running keeps its settings, sounds and Wi-Fi. Choose its mosque again from your list
             (menu: <b>Location</b>), since the one it had may not be in it.</li>
           <li>Your build's files land in <code>firmware/binaries/</code>; the factory file can also be flashed with
-            <a href="build.html#web-flash">ESPHome Web</a>.</li>
+            this website's <a href="tools.html#install">Clock tools</a>.</li>
         </ul>
       </section>
 

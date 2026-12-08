@@ -63,9 +63,10 @@
         <li>
           <h3>Plug it in</h3>
           <div class="step-body">
-            <p>Use a USB-C phone charger, 5 V and 2 A. Never more than 5 V.</p>
-            <p>A new clock opens on its Wi-Fi setup screen, like the one beside these steps: Bluetooth at the top, the
-              clock's own hotspot below. Both are ready at once, so use whichever suits your phone.</p>
+            <p>Use a USB-C phone charger, 5 V and 2 A. Never more than 5 V. The LED flashes short, short, long: the clock is
+              starting, even if the screen stays blank.</p>
+            <p>A new clock opens on its Wi-Fi setup screen, like the one beside these steps: Bluetooth at the top, with a
+              QR code that opens this website's Wi-Fi page, and the clock's own hotspot below. Both are ready at once, so use whichever suits your phone.</p>
           </div>
         </li>
         <li>
@@ -81,9 +82,16 @@
               <p>Over Bluetooth, the easiest way. It needs Chrome or Edge: Safari and Firefox can't use Bluetooth from a web page.</p>
               <ol class="sub">
                 <li><div class="step-body">
-                  <p>Open <a href="https://www.improv-wifi.com">improv-wifi.com</a>. Under <b>Improv via BLE</b>, press
-                    <b>Connect device to Wi-Fi</b> and pick <b>athan</b> from the list.</p>
-                  <figure><img class="shot" src="assets/img/improv-wifi.png" alt="improv-wifi.com: the Connect device to Wi-Fi button under Improv via BLE" width="648" height="480" loading="lazy"></figure>
+                  <p>Press <b>Connect the clock to Wi-Fi</b> and pick <b>athan</b> from the list the browser shows. On a phone, the
+                    QR code on the clock's screen opens the same button.</p>
+                  <improv-wifi-launch-button>
+                    <button slot="activate" class="btn btn-primary" type="button"><span class="icon">bluetooth</span>Connect the clock to Wi-Fi</button>
+                    <span slot="unsupported" class="callout warn"><span class="icon">warning</span><p>This browser can't use
+                      Bluetooth: open this page in Chrome or Edge, or use the iPhone tab's hotspot (it works with any phone).</p></span>
+                    <span slot="not-allowed" class="callout warn"><span class="icon">warning</span><p>Bluetooth works only on
+                      a secure page: open this page through https.</p></span>
+                  </improv-wifi-launch-button>
+                  <p class="small muted">The same button, with installing the firmware over USB: <a href="tools.html">Clock tools</a>.</p>
                   <p><button class="btn btn-ghost btn-small" type="button" data-step="phone"><span class="icon">bluetooth</span>Show what the clock does</button></p>
                 </div></li>
                 <li><div class="step-body">
@@ -92,7 +100,7 @@
                   <p class="small muted">Try it on the clock beside these steps: press the round button in the middle of the joystick.</p>
                 </div></li>
                 <li><div class="step-body">
-                  <p>Type your Wi-Fi network's name (its <b>SSID</b>, exactly as your phone shows it, capitals included) and its password. There is no list to choose from on this page. The clock joins, and Bluetooth turns off.</p>
+                  <p>Type your Wi-Fi network's name (its <b>SSID</b>, exactly as your phone shows it, capitals included) and its password. There is no list to choose from on this page. The clock joins, and Bluetooth turns off. <b>Next</b> then opens the clock's own web page, where you choose your mosque.</p>
                   <p><button class="btn btn-ghost btn-small" type="button" data-step="send"><span class="icon">wifi</span>Send the network and password</button></p>
                 </div></li>
               </ol>
@@ -185,7 +193,7 @@
           Bluetooth starts after 15 seconds and the hotspot after about 3 minutes, so a short router restart never
           opens them.</p></div></details>
       <details><summary>"Press Select" went away before I pressed it</summary><div>
-        <p>The permission lasts one minute. Press Connect on improv-wifi.com again, then Select on the clock.</p></div></details>
+        <p>The permission lasts one minute. Press Connect the clock to Wi-Fi again, then Select on the clock.</p></div></details>
       <details><summary>My network isn't in the list</summary><div>
         <p>The clock only sees 2.4 GHz networks. Pick the one without "5G" in its name, or type the name under SSID on
           the hotspot's page. A network that is 5 GHz only can't be used.</p></div></details>
@@ -205,6 +213,7 @@
 <script type="module">
 import { loadMosques, esc } from './assets/site.js';
 import { Clock } from './assets/tft.js';
+import './assets/vendor/improv-ble/launch-button.js';
 
 const canvas = document.getElementById('setup-screen');
 const keys = document.getElementById('setup-keys'), note = document.getElementById('setup-note');

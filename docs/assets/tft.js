@@ -16,6 +16,18 @@ export const PALETTES = [
   { name: 'Green', accent: '#46C46E', athan: '#F2B544' }, { name: 'Blue', accent: '#5AAEFF', athan: '#F2B544' },
   { name: 'White', accent: '#EDEDEB', athan: '#EDEDEB' },
 ];
+// The Wi-Fi setup screen's link and QR code: athan.yaml's setup_url (without "https://" and the last "/" as printed).
+// The QR code (29 x 29 modules, one hex row each) was made for that address with macOS CoreImage; the clock's own
+// (ESPHome's qr_code) may pick another mask pattern, and opens the same page.
+const SETUP_LINK = 'et7ad.github.io/esp32_athan/wifi';
+const SETUP_QR = [
+  '1fc65f7f', '104af941', '1756505d', '1753ce5d', '17598f5d', '10542841',
+  '1fd5557f', '00145300', '17c9ca7c', '060716f1', '01fef030', '019a229a',
+  '16f2e88c', '008f93f1', '1ad82d6c', '080361f2', '03c0892c', '163a93d5',
+  '14f6e414', '16047472', '11f73ff7', '001a911f', '1fc1ff5c', '105ba310',
+  '17506df7', '175e102f', '175c7efe', '104a17fa', '1fdc1234',
+];
+
 const FONTS = {   // displays/tft.yaml: Roboto Medium unless 400
   t_time: [500, 34], t_big: [500, 28], t_item: [500, 22], t_head: [500, 18], t_row: [500, 16], t_num: [500, 14],
   t_label: [500, 13], t_text: [400, 15], t_small: [400, 13],
@@ -30,7 +42,7 @@ const SYM = {   // the code points of tft_theme.h, by their Material Symbols nam
   UPGRADE: 'upgrade', BLUETOOTH: 'bluetooth', HOTSPOT: 'wifi_tethering', POWER: 'power_settings_new',
 };
 const ELLIPSIS = '…';
-const VERSION = '3.0.0';
+const VERSION = '4.0.0';
 
 function blend(a, b, t) {   // tft::blend: a where t = 1
   const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
@@ -878,8 +890,11 @@ export class Clock {
     g.print(52, 70, 't_text', T.SUB, 'l', 'Bluetooth');
     const bt = { starting: 'Starting...', on: 'On', ask: 'Press Select', allowed: 'Allowed', joining: 'Joining...' }[su.ble];
     g.print(52, 94, 't_head', su.ble === 'ask' ? T.WARN : T.FG, 'l', bt);
-    g.print(52, 116, 't_label', acc, 'l', 'improv-wifi.com');
-    g.print(52, 135, 't_small', T.SUB, 'l', 'in Chrome or Edge');
+    g.print(52, 116, 't_small', T.SUB, 'l', 'in Chrome or Edge');
+    // setup_url's QR code (athan.yaml), dark on a white square, 2 px a module, and the link under it.
+    g.rrect(160, 52, 66, 66, 6, '#ffffff');
+    SETUP_QR.forEach((row, y) => { for (let x = 0; x < 29; x++) if ((parseInt(row, 16) >> (28 - x)) & 1) g.rect(164 + 2 * x, 56 + 2 * y, 2, 2, '#000000'); });
+    g.print(226, 138, 't_small', acc, 'r', SETUP_LINK);
     g.rrect(10, 154, 220, 80, 12, T.CARD);
     g.icon(20, 164, 22, SYM.HOTSPOT, acc);
     g.print(52, 178, 't_text', T.SUB, 'l', su.ap ? 'Hotspot: on' : 'Hotspot: soon');

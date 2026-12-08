@@ -362,7 +362,15 @@ CHOICES as chips, SWATCHES as colour dots, marks as icons (check_circle, graphic
 - No network is compiled in: `wifi: ap:` (AthanFallbackHotspot / athan404, `ap_timeout: 3min`) +
   `captive_portal` + `esp32_improv` (authorizer = Select, 1 min, `wifi_timeout: 15s`, LED as status).
 - BLE is disabled on Wi-Fi connect and enabled on disconnect. `esp32_ble: use_psram: true`.
-- The setup screen reads `id(improv_ble).get_improv_state()`. `on_state` redraws it.
+- At every start `boot_signature` flashes the LED short, short, long (about 1 s; on_boot starts it beside the rest of
+  the boot, and the Select and unlock blinks at power-up wait for it). It ends with the LED as Improv or the athan
+  left it.
+- The LED is Improv's `status_indicator` during setup (solid: waiting for Select; blinking: allowed, joining). Improv
+  stops without turning it off when Bluetooth is disabled under it, so `wifi: on_connect` turns it off once
+  Bluetooth is really off (not during the athan, which lights it too).
+- The setup screen reads `id(improv_ble).get_improv_state()`. `on_state` redraws it. It shows `setup_url` (athan.yaml)
+  as a QR code (`qr_code: setup_qr` in each display file, 29 modules at 2 px) and as a link: the project website's
+  `docs/wifi/`, which forwards to the Wi-Fi over Bluetooth tool (`docs/tools.html#wifi`).
 
 ## 9. Web
 

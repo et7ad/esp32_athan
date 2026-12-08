@@ -22,7 +22,7 @@ export const PARTS = {
     ['R1-R5, R8, R9', '7', '4.7 kΩ 1 %, 1206', 'UNI-ROYAL 1206W4F4701T5E', 'C17936', 'R1, R2 front; the rest back'],
     ['R10', '1', '100 Ω 1 %, 1206', 'The LED\'s resistor: 300 to 330 Ω with a red LED', 'C17901', 'back'],
     ['D1', '1', 'Blue LED, 1206', 'NationStar NCD1206B1', 'C130717', 'front'],
-    ['DS1 or DS2', '1', 'Male pin header, 2.54 mm: 4 pins (OLED) or 8 pins (TFT)', 'Pushed in from the back, its pins standing up on the front; the display plugs onto it', '', 'front', ali('2.54mm male pin header'), 'Search'],
+    ['DS1 or DS2', '1', 'Male pin header, 2.54 mm: 4 pins (OLED) or 8 pins (TFT)', 'Fitted the usual way: plastic on the front, long pins up, soldered on the back; the display plugs onto it', '', 'front', ali('2.54mm male pin header'), 'Search'],
     ['J6', '0 or 1', '1x6 pin header, 2.54 mm, and a jumper cap', 'Optional: none with the colour screen (it sits under it); flash with the press-in programmer instead', '', 'front', ali('2.54mm male pin header jumper cap'), 'Search'],
     ['R7', '0', '100 kΩ 1 %, 1206', 'Only for 15 dB amplifier gain', 'C17900', 'back'],
     ['R11', '0', '100 Ω 1 %, 1206', 'Only for a resistor in series with the relay output', 'C17901', 'back'],
@@ -32,12 +32,12 @@ export const PARTS = {
   extras: [
     ['', '1', 'Display: 1.54" ST7789 240 x 240 IPS colour screen, 8 pins', 'An IPS panel reads well from an angle. Or a 1.3" SH1106 (or 0.96" SSD1306) 128 x 64 I2C OLED, 4 pins', '', '', 'https://www.amazon.com/dp/B0DN9NMBFW', 'The module this case fits'],
     ['', '1', 'Female pin header, 2.54 mm, 8.5 mm tall: 8 pins (TFT) or 4 (OLED)', 'Soldered onto the display\'s back', '', '', ali('2.54mm female header 8.5mm'), 'Search'],
-    ['', '1', 'Speaker, 40 mm round, 4 Ω 3 W', 'Up to 18.5 mm deep with the colour screen\'s case (16.5 mm with the OLED\'s); a rim about 2 mm thick', '', '', ali('40mm speaker 4ohm 3w'), 'Search'],
+    ['', '1', 'Speaker, 40 mm round, 4 Ω 3 W', 'Up to 20.7 mm deep with the colour screen\'s case (18.7 mm with the OLED\'s); a rim about 2 mm thick', '', '', ali('40mm speaker 4ohm 3w'), 'Search'],
     ['', '1', 'USB-C charger, 5 V 2 A', 'Never more than 5 V', '', '', '', ''],
     ['', '1', 'USB-serial adapter, 3.3 V (CP2102, or a CH340 set to 3.3 V)', 'For the first flash through J6', '', '', amazon('CP2102 USB to TTL 3.3V'), 'Search'],
     ['', '3', 'The case: front, back and knob, printed', 'PLA or PETG, no supports (see The case)', '', '', '#case', 'What to print'],
     ['', '0 or 6', 'M3 x 16 countersunk screws', 'Optional, for extra hold; they cut their own thread', '', '', ali('M3x16 countersunk screw'), 'Search'],
-    ['', '0 or 1', 'Light pipe: 1.75 mm clear filament', 'Optional: 13.8 mm of it (11.8 mm with the OLED) carries the LED\'s light to the face', '', '', '', ''],
+    ['', '0 or 1', 'Light pipe: 1.75 mm clear filament', 'Optional: 16 mm of it (14 mm with the OLED) carries the LED\'s light to the face', '', '', '', ''],
     ['', '0 or 1', 'Relay module that switches on a 3.3 V input', 'Optional: the relay output is a 3.3 V signal, for a room light before Fajr', '', '', ali('3.3V relay module'), 'Search'],
     ['', '0 or 1', 'The press-in programmer', 'Optional: flashes through J6 without soldering a header there', '', '', '#flash', 'See Flashing'],
   ],
@@ -101,7 +101,7 @@ export const DEVKIT_ORDER = ['5V', '3V3', 'GND', 'GPIO5', 'GPIO6', 'GPIO7', 'GPI
 // ---------------------------------------------------------------- the acceptance checklist (guides/building.md section 7)
 export const CHECKS = [
   ['Size', 'The firmware fits its app slots (about 1.8 MB of 0x360000 bytes).'],
-  ['Wi-Fi setup, both ways', 'Bluetooth from Chrome on Android and from the Home Assistant app (Select confirms, Bluetooth turns off after joining); the hotspot from an iPhone. A clock whose network went away reaches setup and reconnects when it returns.'],
+  ['Wi-Fi setup, both ways', 'Bluetooth from Chrome on Android and from the Home Assistant app (Select confirms, Bluetooth turns off after joining); the hotspot from an iPhone. A clock whose network went away reaches setup and reconnects when it returns. The LED, solid while setup waits for Select, goes off once the clock has joined, whichever way. At every start the LED flashes short, short, long, also with no display.'],
   ['Downloads', 'Each sound downloads from the list. A sound stays as it was after pulling the network halfway, a file too big, too long, or not an MP3.'],
   ['Uploads', 'From the sounds page, with the same four failures.'],
   ['A power cut while a sound is saved', 'That sound counts as empty, its athan time is marked with three tones, and its default downloads again once online.'],

@@ -5,7 +5,8 @@ Two shells and a knob:
 
     back shell    the back and most of the walls. The board clicks into it on its own: its bottom edge slides under
                   two ledges, its top edge snaps under the lips of a spring along it, and four ribs keep it centred.
-                  Openings for the USB-C and the relay wires; sockets for the front shell's two long posts.
+                  Openings for the USB-C and the relay wires; sockets for the front shell's two long posts and
+                  pockets for the tips of its two locating pins.
     front shell   the face (display window, joystick hole, holes over the relay terminal's screws, LED, speaker
                   grille, crescent) and the front of the walls. The display clicks into it: its glass sits in a
                   pocket behind the window, its board's bottom edge in two grooved stops, its sides under the lips
@@ -86,13 +87,15 @@ DISPLAYS = {
                 pcb_t=1.6, glass_t=3.05, back_parts=1.2),      # glass_t: the whole panel in front of the board
 }
 
-# The display plugs into the board. A standard 2.54 mm male header goes into the board from the back (its plastic
-# under the board, its short ends cut off), so its long pins stand MALE_LONG - BOARD_T above the board; a standard
-# female header on the display's back slides onto them. The display's board then sits DISPLAY_Z above the main board
-# and the female header stops short of it, so the case closes on its own seat, never on the headers.
-DISPLAY_Z = 9.3                     # the display board's back above the main board's front
+# The display plugs into the board. A standard 2.54 mm male header is soldered into the board the usual way: its
+# plastic on the board's front, its long pins up, its short ends through the board and soldered on the back. A
+# standard female header on the display's back slides onto the long pins. With the case closed the female header
+# stops HEADER_GAP above the male header's plastic, so the case closes on its own seat, never on the headers, and
+# the pins are MALE_LONG - HEADER_GAP into it.
 FEMALE_H, FEMALE_TAIL = 8.5, 3.0    # standard female header: body, solder tails below it
-MALE_PLASTIC, MALE_LONG = 2.5, 6.0  # standard male header: plastic, long pins above it
+MALE_PLASTIC, MALE_LONG, MALE_SHORT = 2.5, 6.0, 3.0   # standard male header: plastic, long pins above it, short below
+HEADER_GAP = 0.5                    # between the female header and the male header's plastic, the case closed
+DISPLAY_Z = MALE_PLASTIC + HEADER_GAP + FEMALE_H   # the display board's back above the main board's front (11.5)
 TAIL_GROOVE = 1.3                   # groove inside the face over the female header's soldered tails
 
 # ---------------------------------------------------------------- the case
@@ -155,7 +158,8 @@ TOP_GAP, TOP_W = 1.3, 17.2   # the top stopper: above the board's top edge, its 
 # Closing the case: the front's two arch posts enter sockets in the back, then two pins enter the board's spare
 # display holes, before the display's header meets the board's
 GUIDE_TOP, GUIDE_CLEAR, GUIDE_WALL = 3.0, 0.15, 1.3
-LOCATE_TIP = -5.5     # the pins' tips, through the board
+LOCATE_TIP = -7.0     # the pins' tips, through the board and into pockets in the back plate
+LOCATE_POCKET = 7.4   # how far below the board's front the pockets go (the back plate's inside is at ZB)
 FACE_TEXT = 'حي على الصلاة'   # engraved under the display ("come to prayer", from the athan); '' for none
 FACE_TEXT_FONT, FACE_TEXT_SIZE = 'Arial', 8.4   # a font with Arabic presentation forms (Arial, Tahoma, Geeza Pro)
 FACE_TEXT_DEPTH = 1.2  # into the 2 mm face: deep enough to read by its shadows
@@ -172,8 +176,8 @@ def face_z(display):
 
 def header_insertion():
     """How far the board's pins go into the display's female header, and the gap left under the header."""
-    gap = DISPLAY_Z - FEMALE_H
-    return MALE_LONG - BOARD_T - gap, gap
+    gap = DISPLAY_Z - FEMALE_H - MALE_PLASTIC
+    return MALE_LONG - gap, gap
 
 
 def outline(d=0.0):
@@ -563,6 +567,10 @@ def back_shell(usbc, clips=True):
         shell = shell.union(cyl(x, y, r + GUIDE_WALL, z_in - 0.1, GUIDE_TOP).intersect(slab(0.5, z_in - 1, ZS)))
         shell = shell.cut(cyl(x, y, r, z_in, GUIDE_TOP + 1)).cut(cone(x, y, r, r + 0.6, GUIDE_TOP - 0.6,
                                                                         GUIDE_TOP + 0.01))
+    # pockets for the tips of the front shell's locating pins (both fronts' pins: either display)
+    for bx, by in TFT_HOLES[:2] + OLED_HOLES[2:]:
+        x, y = xy(bx, by)
+        shell = shell.cut(cyl(x, y, 1.9, -LOCATE_POCKET, z_in + 0.1))
     # screw holes, countersunk from the back
     for x, y in [xy(*h) for h in HOLES] + ARCH_SCREWS:
         shell = shell.cut(cyl(x, y, SCREW_CLEAR / 2, z_out - 1, 0))

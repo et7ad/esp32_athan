@@ -12,7 +12,8 @@
 #           During the athan the ring and the prayer's box turn the athan colour, with the prayer and ATHAN TIME in
 #           the ring.
 #   menu    components/athan/menu_view_tft.cpp: the OLED's two panes, five rows with icons, in colour
-#   others  the volume and relay pop-ups, the Wi-Fi setup screen with the hotspot's name and password
+#   others  the volume and relay pop-ups, the Wi-Fi setup screen with the Wi-Fi page's QR code and link (setup_url) and the
+#           hotspot's name and password
 # Colours: components/athan/tft_theme.h (Screen Colour: the accent and athan pair). Icons: Material Symbols Rounded.
 # =====================================================================================================================
 
@@ -191,6 +192,16 @@ display:
         if (id(clock_12h)) snprintf(b, n, "%d:%02d", (h % 12) ? h % 12 : 12, m);
         else snprintf(b, n, "%02d:%02d", h, m);
       };
+      // setup_url as printed on the Wi-Fi setup screen: without "https://" and the last "/" (the QR code holds it all).
+      auto setup_link = []() -> const std::string & {
+        static const std::string link = [] {
+          std::string u = "${setup_url}";
+          if (u.rfind("https://", 0) == 0) u.erase(0, 8);
+          while (!u.empty() && u.back() == '/') u.pop_back();
+          return u;
+        }();
+        return link;
+      };
       // Pop-up over the clock for 2 s after Left/Right (volume) or Down (relay): script show_toast.
       auto draw_toast = [&]() {
         const int k = id(toast_kind);
@@ -314,8 +325,12 @@ display:
         const char *bt = !on ? "Starting..." : ask ? "Press Select" : st == improv::STATE_AUTHORIZED ? "Allowed"
                          : st == improv::STATE_PROVISIONING ? "Joining..." : "On";
         d.print(52, 94, id(t_head), ask ? Color(tft::WARN) : fg, TextAlign::BASELINE_LEFT, bt, card);
-        d.print(52, 116, id(t_label), acc, TextAlign::BASELINE_LEFT, "improv-wifi.com", card);
-        d.print(52, 135, id(t_small), sub, TextAlign::BASELINE_LEFT, "in Chrome or Edge", card);
+        d.print(52, 116, id(t_small), sub, TextAlign::BASELINE_LEFT, "in Chrome or Edge", card);
+        // The project's Wi-Fi page (setup_url): a QR code, dark on a white square with a quiet zone of 2 modules
+        // (29 modules at 2 px), and the link under it without "https://" (187 px in t_small).
+        tft::fill_round_rect(d, 160, 52, 66, 66, 6, Color(255, 255, 255), card);
+        d.qr_code(164, 56, id(setup_qr), Color(0, 0, 0), 2);
+        d.print(226, 138, id(t_small), acc, TextAlign::BASELINE_RIGHT, setup_link().c_str(), card);
         const bool ap = wifi::global_wifi_component->is_ap_active();
         tft::fill_round_rect(d, 10, 154, 220, 80, 12, card, black);
         tft::icon(d, 20, 164, id(i_22), 22, sym::HOTSPOT, acc, card);
@@ -571,6 +586,13 @@ font:
       "\uf8c7",  # power_settings_new
       "\ue63e",  # wifi: the Wi-Fi setup screen's title
     ]
+
+# The Wi-Fi setup screen's QR code: the project's Wi-Fi page (setup_url, athan.yaml). LOW lets the library raise the
+# error correction as far as the size allows (29 modules for the default address).
+qr_code:
+  - id: setup_qr
+    value: "${setup_url}"
+    ecc: LOW
 
 script:
   # The screen's level from screen_refresh (athan.yaml): 10-100 % = the backlight, 0 = the backlight off.

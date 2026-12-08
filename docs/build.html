@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400..700&family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add_location_alt,alarm,android,arrow_back,arrow_upward,bedtime,bluetooth,bolt,brightness_6,build,check,check_circle,chevron_left,chevron_right,close,computer,content_copy,contrast,dark_mode,deployed_code,developer_board,download,event,expand_more,explore,graphic_eq,headphones,help,history,info,keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,language,light_mode,lightbulb,location_on,lock,map,memory,menu,menu_book,mosque,nest_clock_farsight_analog,open_in_new,palette,pause,phone_iphone,play_arrow,power_settings_new,print,queue_music,radio,radio_button_checked,restart_alt,router,schedule,schedule_send,smartphone,speaker,stop,system_update,task_alt,terminal,timer,toggle_on,touch_app,tune,upgrade,usb,view_in_ar,volume_off,volume_up,warning,wb_twilight,wifi,wifi_off,wifi_tethering&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,add_location_alt,alarm,android,arrow_back,arrow_upward,bedtime,bluetooth,bolt,brightness_6,build,check,check_circle,chevron_left,chevron_right,close,computer,content_copy,contrast,dark_mode,deployed_code,developer_board,download,event,expand_more,explore,fit_screen,graphic_eq,headphones,help,history,info,keyboard_arrow_down,keyboard_arrow_left,keyboard_arrow_right,keyboard_arrow_up,language,light_mode,lightbulb,location_on,lock,map,memory,menu,menu_book,mosque,nest_clock_farsight_analog,open_in_new,palette,pause,phone_iphone,play_arrow,power_settings_new,print,queue_music,radio,radio_button_checked,remove,restart_alt,router,schedule,schedule_send,smartphone,speaker,stop,system_update,task_alt,terminal,timer,toggle_on,touch_app,tune,upgrade,usb,view_in_ar,volume_off,volume_up,warning,wb_twilight,wifi,wifi_off,wifi_tethering&display=block">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -202,29 +202,25 @@ cd esp32_athan
           <li><div class="step-body"><p>Remove the jumper, then unplug and replug the USB-C.</p></div></li>
         </ol>
         <h3 id="web-flash">Without building: from a release, in your browser</h3>
-        <div class="grid-2" style="align-items:start">
-          <div class="read" style="display:grid;gap:10px">
-            <p>Each release on GitHub carries ready-made firmware files. <a href="https://esphome.io">ESPHome</a>'s own
-              page, <a href="https://web.esphome.io">web.esphome.io</a>, flashes one straight from Chrome or Edge on a
-              computer, with nothing to install.</p>
-            <ol class="steps">
-              <li><div class="step-body"><p>On the <a href="https://github.com/et7ad/esp32_athan/releases">Releases page</a>,
-                download the <b>factory</b> file for your screen: <code>athan-v3-tft-3.x.y.factory.bin</code> for the colour
-                screen, <code>athan-v3-3.x.y.factory.bin</code> for the OLED.</p></div></li>
-              <li><div class="step-body"><p>Connect the clock as for any first flash: the USB-serial adapter on J6 with the
-                jumper on pins 1 and 2 (or the press-in programmer), or a DevKitC's USB.</p></div></li>
-              <li><div class="step-body"><p>Open <a href="https://web.esphome.io">web.esphome.io</a>, press <b>Connect</b>,
-                and choose the adapter's port in the list the browser shows.</p></div></li>
-              <li><div class="step-body"><p>Choose <b>Install</b>, pick the factory file you downloaded, and install it.
-                When it is done, remove the jumper and power the clock from its USB-C.</p></div></li>
-            </ol>
-            <p class="small muted">The factory file writes the whole memory, so a clock flashed this way starts afresh
-              (Wi-Fi and settings too). A clock that already runs this firmware updates itself instead: the
-              <a href="use.html#updates">update mark</a>.</p>
-          </div>
-          <figure><img class="shot" src="assets/img/esphome-web.png" alt="ESPHome Web: the ESP Device card with its Connect button" width="1000" height="370" loading="lazy">
-            <figcaption>ESPHome Web: <b>Connect</b>, then the port, then <b>Install</b>. It runs in the browser; the
-              file never leaves your computer.</figcaption></figure>
+        <div class="read" style="display:grid;gap:10px">
+          <p>Each release on GitHub carries ready-made firmware files, and this website installs one straight from Chrome
+            or Edge on a computer, with nothing to install: <a href="tools.html#install">Clock tools</a>. It is
+            <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>, ESPHome's own installer, kept on this
+            website.</p>
+          <ol class="steps">
+            <li><div class="step-body"><p>On the <a href="https://github.com/et7ad/esp32_athan/releases">Releases page</a>,
+              download the <b>factory</b> file for your screen: <code>athan-v3-tft-3.x.y.factory.bin</code> for the colour
+              screen, <code>athan-v3-3.x.y.factory.bin</code> for the OLED. After your own build, the same files are in
+              <code>firmware/binaries/</code>.</p></div></li>
+            <li><div class="step-body"><p>Connect the clock as for any first flash: the USB-serial adapter on J6 with the
+              jumper on pins 1 and 2 (or the press-in programmer), or a DevKitC's USB.</p></div></li>
+            <li><div class="step-body"><p>On <a href="tools.html#install">Clock tools</a>, choose the file (the page says
+              which version and screen it is for), press <b>Connect and install</b>, pick the adapter's port, and choose
+              <b>Install</b>. When it is done, remove the jumper and power the clock from its USB-C.</p></div></li>
+          </ol>
+          <p class="small muted">The factory file rewrites the firmware and the clock's settings, so a clock flashed this
+            way starts afresh (Wi-Fi included). A clock that already runs this firmware updates itself instead: the
+            <a href="use.html#updates">update mark</a>. The same page shows the clock's logs over J6.</p>
         </div>
         <h3>Without a header on J6: the press-in programmer</h3>
         <div class="grid-2">
@@ -260,6 +256,29 @@ cd esp32_athan
           <button aria-pressed="false" data-r="Front_no_3D">Front, bare</button><button aria-pressed="false" data-r="Back_no_3D">Back, bare</button>
         </div>
         <figure class="renders"><img id="render" data-repo="hardware/pcb/generated_imgs_and_3d/Front_with_3D.jpg" alt="The board's front, assembled" loading="lazy" width="1568" height="1320"></figure>
+        <h3 id="schematic">The schematic</h3>
+        <p>The whole circuit on one sheet. Choose a part of it to see what it does, drag to move around, and zoom with
+          the buttons (or pinch, or Ctrl and scroll). A flag with a name, such as <b>I2S_BCLK</b>, is joined to every
+          other flag with that name: point at one to see where it goes.</p>
+        <div class="seg" role="group" aria-label="Part of the circuit" id="sch-blocks"></div>
+        <div class="sch" id="sch" style="margin-top:12px">
+          <div class="sch-tools">
+            <button type="button" data-z="in" aria-label="Zoom in"><span class="icon">add</span></button>
+            <button type="button" data-z="out" aria-label="Zoom out"><span class="icon">remove</span></button>
+            <button type="button" data-z="fit" aria-label="Show the whole sheet"><span class="icon">fit_screen</span></button>
+          </div>
+          <span class="sch-hint">Drag to move</span>
+        </div>
+        <div class="sch-note" id="sch-note" aria-live="polite"></div>
+        <div class="sch-legend" aria-label="Legend">
+          <span><svg viewBox="0 0 26 14"><path d="M1 7h24" stroke="var(--sch-wire)" stroke-width="2"/><circle cx="13" cy="7" r="3" fill="var(--sch-wire)"/></svg>wire, and a dot where wires join</span>
+          <span><svg viewBox="0 0 26 14"><path d="M1 2h18l6 5-6 5H1z" fill="none" stroke="var(--sch-line)" stroke-width="1.4"/></svg>a named flag</span>
+          <span><svg viewBox="0 0 26 14"><path d="M8 2l10 10M18 2 8 12" stroke="var(--sch-nc)" stroke-width="1.6"/></svg>pin not connected</span>
+          <span><svg viewBox="0 0 26 14"><rect x="4" y="3" width="18" height="8" fill="none" stroke="var(--sch-dim)" stroke-width="1.4"/><path d="M3 1l20 12M23 1 3 13" stroke="var(--sch-dnp)" stroke-width="1.6"/></svg>part not fitted (an option)</span>
+        </div>
+        <p class="small muted">Made from the KiCad project in <a data-tree="hardware/pcb" href="#">hardware/pcb/</a>.
+          <a href="assets/schematic.svg" download="athan-clock-schematic.svg">Download the drawing (SVG)</a>, or open
+          <a data-blob="hardware/pcb/esp32_athan.kicad_sch" href="#">the KiCad schematic</a>.</p>
         <h3>Ordering</h3>
         <dl class="kv">
           <dt>The files</dt><dd><code>./generate_fab_files.sh</code> in <code>hardware/pcb/</code> makes everything from the saved project without opening KiCad: the Gerbers and drill files, the parts lists, the 3D model, and the BOM and placement files for JLCPCB</dd>
@@ -273,7 +292,7 @@ cd esp32_athan
         <ol>
           <li>The back first: the amplifier (its pad underneath needs hot air or a hot plate), the module, the regulator, the small parts.</li>
           <li>Then the front: the switch, the terminals, the LED and C1 (at most 10.5 mm tall). No barrel jack on a board that goes in the case.</li>
-          <li>The display's header: a male header pushed in from the back at DS2 (colour screen) or DS1 (OLED), soldered on the front, its short ends cut off.</li>
+          <li>The display's header: a male header fitted the usual way at DS2 (colour screen) or DS1 (OLED), its plastic on the front and its long pins up, soldered on the back.</li>
         </ol>
         <p class="small muted">The solder jumpers come set for a normal clock: 9 dB gain, the backlight dimmable (JP4),
           the relay output connected (JP1). <a href="read.html?doc=HARDWARE.md#4-amplifier">Changing the gain</a>.</p>
@@ -309,11 +328,11 @@ cd esp32_athan
         </ul>
         <div class="two">
           <figure><img data-repo="hardware/enclosure/images/window_test.jpg" alt="The window tests with their displays clicked in" loading="lazy" width="1695" height="700"><figcaption>The window test: the glass drops into its pocket and the springs snap over the display's board.</figcaption></figure>
-          <figure><img data-repo="hardware/enclosure/images/headers.png" alt="The two headers to scale: the board's male header and the display's female header" loading="lazy" width="1148" height="1288"><figcaption>The headers to scale: they meet in the last 3.6 mm as the case closes.</figcaption></figure>
+          <figure><img data-repo="hardware/enclosure/images/headers.png" alt="The two headers to scale: the board's male header and the display's female header" loading="lazy" width="960" height="1060"><figcaption>The headers to scale: they meet in the last 5.5 mm as the case closes.</figcaption></figure>
         </div>
         <h3>Putting it together</h3>
         <ol class="steps">
-          <li><div class="step-body"><p><b>The board's header.</b> Push the male header into the board from the back (DS2 for the colour screen, DS1 for the OLED), solder it on the front, cut the short ends flush.</p></div></li>
+          <li><div class="step-body"><p><b>The board's header.</b> Fit the male header the usual way (DS2 for the colour screen, DS1 for the OLED): plastic flat on the board's front, long pins up, soldered on the back.</p></div></li>
           <li><div class="step-body"><p><b>The display's header.</b> Solder the female header onto the display's back. On an OLED, cut its tails to about 1.3 mm.</p></div></li>
           <li><div class="step-body"><p><b>The front.</b> Lay it on its face. Press the speaker into the clips inside the arch, cone toward the grille, and push the light pipe into the tube by the LED hole.</p></div></li>
           <li><div class="step-body"><p><b>The display into the front.</b> Slide its board's bottom edge into the two grooved stops, glass toward the face, then press its top end down until the springs click over it.</p></div></li>
@@ -426,6 +445,147 @@ document.getElementById('wire-display').addEventListener('click', ev => {
 drawWiring();
 
 // ---- board renders
+// ---- the schematic (assets/schematic.svg, in the sheet's millimetres: scripts/make_site_schematic.py)
+const SCHEMATIC_BLOCKS = [
+  { id: 'all', name: 'Whole board', icon: 'developer_board', box: null,
+    text: 'Power at the top left, the ESP32-S3 at the top right, the amplifier at the bottom left, the displays and the switch at the bottom. The flags join the parts: every flag with the same name is the same wire.' },
+  { id: 'power', name: 'Power', icon: 'bolt', box: [26, 17.9, 128, 88],
+    text: 'USB-C (J1, power only) or the barrel jack (J2) brings 5 V. R1 and R2 on the CC pins ask a USB-C charger for it. C1 (470 µF) holds up the amplifier\'s peaks, and the AMS1117 (U3) makes 3.3 V for the ESP32 and the display.' },
+  { id: 'esp32', name: 'ESP32-S3', icon: 'memory', box: [130, 26, 240, 106],
+    text: 'U1, the ESP32-S3-WROOM-1-N16R8: 16 MB of flash for the sounds and 8 MB of PSRAM. R3 and C5 hold EN low until the 3.3 V is steady; R4 keeps IO0 high for a normal start. Every other pin goes out through a named flag.' },
+  { id: 'amp', name: 'Amplifier', icon: 'speaker', box: [-8, 96, 108, 176],
+    text: 'U4, the MAX98357A, takes the sound digitally on three I2S wires and drives the speaker on J3 from 5 V. Through R5, AMP_SD switches it on (left channel) or off. JP2, JP3 and R7 set the gain: 9 dB as the board comes.' },
+  { id: 'display', name: 'Display', icon: 'contrast', box: [180, 114, 288, 164],
+    text: 'Two headers, one display: the OLED on I2C, or the colour TFT on SPI (with RES, DC, CS and its backlight, BL). They share the clock and data lines, with R8 and R9 as pull-ups. JP4 lets the firmware dim the TFT.' },
+  { id: 'switch', name: 'Switch', icon: 'radio_button_checked', box: [105, 146, 182, 188],
+    text: 'U2, the 5-way switch: each direction and the centre push closes to GND (COM). No resistors: the ESP32\'s own pull-ups and the firmware\'s 40 ms filter do the rest.' },
+  { id: 'led', name: 'LED and relay', icon: 'lightbulb', box: [241, 76, 292, 112],
+    text: 'D1, the status LED, through R10. J5 gives a 3.3 V signal and GND for a relay module, through JP1; cut JP1 to fit R11 in series.' },
+  { id: 'prog', name: 'Programming', icon: 'usb', box: [254, 42, 292, 70],
+    text: 'J6: GND, IO0, EN, TX, RX and 3.3 V. A jumper on pins 1 and 2 at power-up starts the ESP32 in download mode; a USB-serial adapter on TX and RX then installs the firmware and reads its logs.' },
+];
+(async () => {
+  const frame = document.getElementById('sch'), note = document.getElementById('sch-note');
+  const res = await fetch('assets/schematic.svg');
+  if (!res.ok) return;
+  frame.insertAdjacentHTML('afterbegin', await res.text());
+  const svg = frame.querySelector('svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'The board\'s schematic');
+  // Texts the site's font draws wider than KiCad did are narrowed to KiCad's width (data-w), so they stay in their flags.
+  await document.fonts.ready;
+  svg.querySelectorAll('text[data-w]').forEach(t => {
+    const w = +t.dataset.w;
+    if (t.getComputedTextLength() > w * 1.02) { t.setAttribute('textLength', w); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  });
+  // The whole sheet: what is drawn, as this browser draws the text (the file's own crop goes by KiCad's wider font).
+  const bb = svg.getBBox(), M = 3, F = { x: bb.x - M, y: bb.y - M, w: bb.width + 2 * M, h: bb.height + 2 * M };
+  svg.setAttribute('viewBox', `${F.x} ${F.y} ${F.w} ${F.h}`);
+  frame.style.aspectRatio = `${F.w} / ${F.h}`;
+  const NS = 'http://www.w3.org/2000/svg';
+  const dim = document.createElementNS(NS, 'path'), focus = document.createElementNS(NS, 'rect');
+  dim.setAttribute('class', 'sch-dim'); dim.setAttribute('fill-rule', 'evenodd');
+  focus.setAttribute('class', 'sch-focus'); focus.setAttribute('rx', '2');
+  svg.append(dim, focus);
+
+  // The view: a viewBox with the frame's shape, moved and zoomed, eased to a block.
+  let v = { ...F }, anim = 0;
+  const set = r => { v = r; svg.setAttribute('viewBox', `${r.x} ${r.y} ${r.w} ${r.h}`); };
+  const clamp = r => {
+    const w = Math.min(F.w * 1.2, Math.max(F.w / 10, r.w)), h = w * F.h / F.w;
+    const cx = Math.min(F.x + F.w, Math.max(F.x, r.x + r.w / 2)), cy = Math.min(F.y + F.h, Math.max(F.y, r.y + r.h / 2));
+    return { x: cx - w / 2, y: cy - h / 2, w, h };
+  };
+  const ease = to => {
+    cancelAnimationFrame(anim);
+    const from = { ...v }, t0 = performance.now(), D = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 450;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      set({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e });
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  };
+  const fitBox = ([x0, y0, x1, y1]) => {
+    const pad = 4, w = x1 - x0 + 2 * pad, h = y1 - y0 + 2 * pad, a = F.w / F.h;
+    const W = Math.max(w, h * a), H = W / a;
+    return { x: (x0 + x1) / 2 - W / 2, y: (y0 + y1) / 2 - H / 2, w: W, h: H };
+  };
+  const zoomAt = (k, px, py) => {   // k < 1 zooms in, around the frame point px, py (0..1)
+    const r = frame.getBoundingClientRect(), fx = px ?? .5, fy = py ?? .5;
+    const ax = v.x + v.w * fx, ay = v.y + v.h * fy, w = v.w * k, h = v.h * k;
+    set(clamp({ x: ax - w * fx, y: ay - h * fy, w, h }));
+  };
+
+  // The blocks: buttons, the caption, the rest dimmed.
+  const seg = document.getElementById('sch-blocks');
+  seg.innerHTML = SCHEMATIC_BLOCKS.map((b, i) =>
+    `<button type="button" aria-pressed="${i === 0}" data-b="${b.id}"><span class="icon">${b.icon}</span>${b.name}</button>`).join('');
+  const show = id => {
+    const b = SCHEMATIC_BLOCKS.find(x => x.id === id) || SCHEMATIC_BLOCKS[0];
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.b === b.id)));
+    note.innerHTML = `<span class="icon">${b.icon}</span><div><h4>${b.name}</h4><p>${b.text}</p></div>`;
+    if (b.box) {
+      const [x0, y0, x1, y1] = b.box, m = 200;
+      dim.setAttribute('d', `M${F.x - m} ${F.y - m}h${F.w + 2 * m}v${F.h + 2 * m}h${-F.w - 2 * m}z M${x0} ${y0}v${y1 - y0}h${x1 - x0}v${y0 - y1}z`);
+      Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, val]) => focus.setAttribute(k, val));
+      dim.classList.add('on'); focus.classList.add('on');
+      ease(fitBox(b.box));
+    } else {
+      dim.classList.remove('on'); focus.classList.remove('on');
+      ease({ ...F });
+    }
+  };
+  seg.addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (b) show(b.dataset.b); });
+  frame.querySelector('.sch-tools').addEventListener('click', ev => {
+    const z = ev.target.closest('[data-z]'); if (!z) return;
+    if (z.dataset.z === 'fit') show('all'); else zoomAt(z.dataset.z === 'in' ? 1 / 1.5 : 1.5);
+  });
+  show('all');
+
+  // Drag to move; two fingers to pinch; Ctrl (or a trackpad pinch) and the wheel to zoom.
+  const pts = new Map();
+  let last = null;
+  frame.addEventListener('pointerdown', ev => {
+    if (ev.target.closest('.sch-tools')) return;
+    frame.setPointerCapture(ev.pointerId); pts.set(ev.pointerId, ev); frame.classList.add('dragging');
+    cancelAnimationFrame(anim); last = null;
+  });
+  frame.addEventListener('pointermove', ev => {
+    if (!pts.has(ev.pointerId)) return;
+    const r = frame.getBoundingClientRect(), prev = pts.get(ev.pointerId);
+    pts.set(ev.pointerId, ev);
+    if (pts.size === 1) {
+      const s = v.w / r.width;
+      set(clamp({ ...v, x: v.x - (ev.clientX - prev.clientX) * s, y: v.y - (ev.clientY - prev.clientY) * s }));
+    } else if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (last) zoomAt(last / d, ((a.clientX + b.clientX) / 2 - r.left) / r.width, ((a.clientY + b.clientY) / 2 - r.top) / r.height);
+      last = d;
+    }
+  });
+  const up = ev => { pts.delete(ev.pointerId); last = null; if (!pts.size) frame.classList.remove('dragging'); };
+  frame.addEventListener('pointerup', up); frame.addEventListener('pointercancel', up);
+  frame.addEventListener('wheel', ev => {
+    if (!ev.ctrlKey && !ev.metaKey) return;   // a plain wheel scrolls the page
+    ev.preventDefault();
+    const r = frame.getBoundingClientRect();
+    zoomAt(Math.exp(ev.deltaY * 0.01), (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
+  }, { passive: false });
+
+  // Point at a flag (or a pin name, a reference): every text with the same name lights up.
+  const byText = new Map();
+  svg.querySelectorAll('text').forEach(t => { const k = t.textContent.trim(); if (!byText.has(k)) byText.set(k, []); byText.get(k).push(t); });
+  let hot = [];
+  const light = k => {
+    hot.forEach(t => t.classList.remove('hot'));
+    hot = k && (byText.get(k) || []).length > 1 ? byText.get(k) : [];
+    hot.forEach(t => t.classList.add('hot'));
+  };
+  svg.addEventListener('pointerover', ev => { if (ev.pointerType === 'mouse') light(ev.target.closest('text')?.textContent.trim()); });
+  svg.addEventListener('click', ev => { const t = ev.target.closest('text'); if (t) light(t.textContent.trim()); });
+})();
+
 document.getElementById('render-tabs').addEventListener('click', ev => {
   const b = ev.target.closest('[data-r]'); if (!b) return;
   document.querySelectorAll('#render-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));

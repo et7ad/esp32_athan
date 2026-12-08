@@ -42,8 +42,8 @@ mosque happens in one place, with whatever tools it takes.
 
 1. Plug the clock into a USB-C charger (5 V, 2 A).
 2. Connect it to your Wi-Fi. A new clock offers two ways at once; use whichever suits your phone.
-   - Option1: Over Bluetooth (easiest), from an Android phone or a computer: open <https://www.improv-wifi.com> in Chrome or Edge (safari won't work as it doesn't support Web Bluetooth). Under "Improv via BLE", the page shows a **Connect** button;
-     press **Connect** and pick **athan**. When the clock's screen says **BT: press Select**, push the joystick in.
+   - Option1: Over Bluetooth (easiest), from an Android phone or a computer: scan the QR code on the clock's screen, or open [et7ad.github.io/esp32_athan/wifi](https://et7ad.github.io/esp32_athan/wifi/) in Chrome or Edge (Safari won't work as it doesn't support Web Bluetooth). Press
+     **Connect the clock to Wi-Fi**, then pick **athan**. When the clock's screen says **Press Select**, push the joystick in.
      Then type your network SSID (which is the name of your Wi-Fi network) and type its password.
    - Option2: With any phone, iPhones included, or a computer: join the Wi-Fi network `AthanFallbackHotspot` with the password `athan404`.
       A setup page opens (if it doesn't, open <http://192.168.4.1>). Pick your network, type its password and save.
@@ -136,7 +136,7 @@ radio stations, and what to do if your router keeps dropping the clock.
 | Understand the circuit board | [HARDWARE.md](HARDWARE.md), [max98357a_amplifier.md](max98357a_amplifier.md), [microcontroller_demand.md](microcontroller_demand.md) |
 | Read or write a prayer-time file | [prayertimes_specs.md](prayertimes_specs.md) |
 
-**Status:** firmware 3.0.0 runs on the breadboard prototype. The circuit board (`hardware/pcb/`) and its
+**Status:** firmware 4.0.0 runs on the breadboard prototype. The circuit board (`hardware/pcb/`) and its
 3D-printed case (`hardware/enclosure/`) are designed.
 
 ## Repository layout

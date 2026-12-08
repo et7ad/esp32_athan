@@ -181,6 +181,18 @@ the branch `main` and the folder `/docs`. A push to `main` updates the site with
   mosque lines and the data files' formats: change it with them.
 - **Questions** come in through the issue forms in `.github/ISSUE_TEMPLATE/` (help, a mosque, a problem), which the
   site's Help page opens.
+- **The clock tools** (`tools.html`, and the Bluetooth button on `setup.html`) are copies of two open-source
+  projects kept in `docs/assets/vendor/`, so setting up and flashing a clock never depends on anyone else's website:
+  [ESP Web Tools](https://github.com/esphome/esp-web-tools) (installing firmware and reading logs over USB) and
+  [Improv Wi-Fi](https://github.com/improv-wifi/sdk-ble-js) (Wi-Fi over Bluetooth). Their versions are pinned in
+  `scripts/vendor_web_tools.py`, which fetches them from npm and checks them; `--check` only compares. After an
+  upgrade, try both with a clock.
+- **The schematic** on the build page (`docs/assets/schematic.svg`) is drawn from `hardware/pcb/esp32_athan.kicad_sch`
+  by `python3 scripts/make_site_schematic.py` (it needs KiCad's `kicad-cli`): run it after the schematic changes. The
+  build page's parts of the circuit (`SCHEMATIC_BLOCKS` in `build.html`) are rectangles in the sheet's millimetres:
+  move them too if parts move on the sheet.
+- **The Wi-Fi setup screen's QR code** opens `docs/wifi/` (athan.yaml's `setup_url`), which only forwards to the Wi-Fi
+  tool: keep that page, since clocks in use carry its address.
 - **The 3D models** (`docs/assets/models/`) are made from the case's assembly files. After
   `hardware/enclosure/enclosure.py --assembly`, run
   `uv run --python 3.12 --with cadquery python scripts/make_site_models.py` (it needs Node.js for gltfpack).

@@ -18,12 +18,17 @@
 substitutions:
   device_name: athan
   friendly_name: Athan
-  project_version: "3.0.0"
+  project_version: "4.0.0"
   # This repository's docs/ folder over HTTPS (lists, stations, yearly prayer files)
   data_url: "https://raw.githubusercontent.com/et7ad/esp32_athan/main/docs"
   # Firmware updates: manifest attached to the latest GitHub Release (scripts/make_release_manifest.py). Each display
   # has its own: manifest.json (OLED), manifest-tft.json (TFT); variant_suffix comes from the display file.
   update_manifest: "https://github.com/et7ad/esp32_athan/releases/latest/download/manifest${variant_suffix}.json"
+  # The page the Wi-Fi setup screen sends owners to, as a QR code and as text (both displays): this project's
+  # website, docs/wifi/, which forwards to its Wi-Fi over Bluetooth tool. Keep it short: the OLED shows it on two
+  # lines of 62 px (before and after the first "/" past the host), and the QR code must stay 29 modules (version 3:
+  # at most 53 characters).
+  setup_url: "https://et7ad.github.io/esp32_athan/wifi/"
 
   # The display, chosen at build time: only that display's code is built.
   #   oled  the 128x64 one-colour OLED on I2C (SSD1306 0.96" or SH1106 1.3"): displays/oled.yaml
@@ -89,6 +94,7 @@ esphome:
   on_boot:
   - priority: -100
     then:
+      - script.execute: boot_signature   # runs beside the rest of the boot, never delays it
       - lambda: |-
           // First boot: Fajr volume starts equal to the main volume.
           if (id(fajr_volume_level) < 0) id(fajr_volume_level) = id(volume_level);
@@ -134,6 +140,7 @@ esphome:
             - lambda: |-
                 wifi::global_wifi_component->clear_sta();
                 wifi::global_wifi_component->save_wifi_sta("doesntexist", "passwordfornonetwork");
+            - script.wait: boot_signature   # its own blinks after the start-up signature
             - repeat:
                 count: 3
                 then:
@@ -150,6 +157,7 @@ esphome:
             - lambda: |-
                 id(buttons_locked) = false;
                 ESP_LOGI("ui", "Buttons unlocked (a direction held at power-up)");
+            - script.wait: boot_signature   # its own blinks after the start-up signature
             - repeat:
                 count: 3
                 then:
@@ -292,7 +300,14 @@ wifi:
         condition:
           lambda: 'return !esp32_ble::global_ble->is_active();'
         timeout: 15s
-    - lambda: 'if (!esp32_ble::global_ble->is_active()) id(athan_core).set_wifi_low_latency(true);'
+    # The LED too, once Bluetooth is off. Improv lights it while it waits for Select (solid) or blinks it, and when
+    # Bluetooth goes off under it (this ble.disable) it stops without turning the LED off: a clock that joined through
+    # the hotspot, or a network that came back during setup, kept the LED lit. Not during the athan, whose LED it is.
+    - lambda: |-
+        if (!esp32_ble::global_ble->is_active()) {
+          id(athan_core).set_wifi_low_latency(true);
+          if (!id(athan_playing)) id(led_output).turn_off();
+        }
   # Bluetooth setup only once Wi-Fi has been gone for 15 s (ble_when_offline): routers drop a client now and then
   # and it is back within seconds, and starting Bluetooth for that costs memory and Wi-Fi airtime while it reconnects.
   on_disconnect:
@@ -321,9 +336,12 @@ esp32_improv:
   authorizer: ui_select
   authorized_duration: 1min
   wifi_timeout: 15s
+  # Where the browser's Bluetooth setup page sends the owner once the clock has joined (its "Next" button): the
+  # clock's own web page, where the mosque is chosen. Without it ESPHome's only link is Home Assistant's setup page.
+  next_url: "http://{{ip_address}}"
   status_indicator: led_output
   on_state:
-    - script.execute: update_display   # "BT: press Select" / "BT: allowed" (update_display guards is_ready())
+    - script.execute: update_display   # "Press Select" / "Allowed" (update_display guards is_ready())
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -981,6 +999,28 @@ globals:
   - {id: screen_force_dark, type: bool, initial_value: "false"}  # Brightness just set to 0 %: dark now, until a key
 
 script:
+  # The LED's start-up signature at every start, whatever else happens (a dead screen, no Wi-Fi): short, short, long,
+  # about 1 s. It tells the owner this firmware is running. on_boot starts it. Improv may light the LED in the
+  # meantime (setup waiting for Select): its solid light is set once and not again, so the end puts it back, like the
+  # athan's.
+  - id: boot_signature
+    mode: single
+    then:
+      - output.turn_on: led_output
+      - delay: 120ms
+      - output.turn_off: led_output
+      - delay: 150ms
+      - output.turn_on: led_output
+      - delay: 120ms
+      - output.turn_off: led_output
+      - delay: 150ms
+      - output.turn_on: led_output
+      - delay: 500ms
+      - lambda: |-
+          const bool improv_solid = id(improv_ble).is_active() &&
+                                    id(improv_ble).get_improv_state() == improv::STATE_AWAITING_AUTHORIZATION;
+          if (!id(athan_playing) && !improv_solid) id(led_output).turn_off();
+
   # ---------------- audio helpers ----------------
   - id: apply_volume
     mode: restart

@@ -15,7 +15,8 @@ radio. Building a clock is in [building.md](building.md).
 ## 1. First setup
 
 **Power.** Plug the clock into a USB-C charger (5 V, 2 A), never more than 5 V. A board without the case may also
-have a barrel jack for a regulated 5 V supply, centre positive: use one or the other.
+have a barrel jack for a regulated 5 V supply, centre positive: use one or the other. Each time it starts, the LED
+flashes short, short, long (about a second): the clock's firmware is starting, even when the screen shows nothing.
 
 **Wi-Fi.** A new clock, or one that cannot find its saved network, offers two ways to connect it. Use whichever
 suits your phone; the first one to finish wins. The clock joins **2.4 GHz** Wi-Fi only. A router that sends 2.4 GHz
@@ -23,13 +24,15 @@ and 5 GHz under one network name works; a network that is 5 GHz only does not.
 
 ### Way 1: Bluetooth (Android, computers, the Home Assistant app)
 
-1. On an Android phone or a computer, open Chrome or Edge, go to <https://www.improv-wifi.com>, press **Connect**
-   and pick the device named **athan**. If you use Home Assistant, its Companion app finds the clock by itself and
+1. On an Android phone, scan the QR code on the clock's setup screen; on a computer, open
+   [et7ad.github.io/esp32_athan/wifi](https://et7ad.github.io/esp32_athan/wifi/) (the link under the code) in Chrome or Edge. Both open the
+   project's Wi-Fi page: press **Connect the clock to Wi-Fi** and pick the device named **athan**. If you use Home Assistant, its Companion app finds the clock by itself and
    offers to set it up.
-2. When the screen shows **BT: press Select**, press **Select** on the clock (push the joystick straight in). This
+2. When the screen shows **Press Select**, press **Select** on the clock (push the joystick straight in). This
    proves you are standing next to it. The permission lasts one minute.
 3. Type your Wi-Fi network's name (its SSID, exactly as your phone shows it) and its password: the page has no list
-   to choose from. The clock joins, and Bluetooth turns off.
+   to choose from. The clock joins, and Bluetooth turns off. **Next** then opens the clock's own web page, where you
+   choose your mosque ("After setup", below).
 
 ### Way 2: the clock's own hotspot (every phone, including iPhone)
 
@@ -87,8 +90,8 @@ Other screens:
 - **Before the clock knows the time** (for a few seconds after it powers up and joins Wi-Fi), the time shows
   `--:--`. After a power cut the table shows the last day's prayer times struck through until the clock is set
   again.
-- **During Wi-Fi setup,** the screen shows the Bluetooth state (`BT: press Select`, `BT: allowed`,
-  `BT: joining..`), the page to open for Bluetooth setup, and whether the hotspot is on.
+- **During Wi-Fi setup,** the screen shows the Bluetooth state (`BT: on`, `Press Select`, `Allowed`, `Joining`),
+  the project's Wi-Fi page as a QR code (right half) and as a link, and whether the hotspot is on.
 
 ### The colour screen
 
@@ -488,6 +491,6 @@ Assistant. Choose a time when no prayer is due in the next few minutes: the cloc
 the new version (the screen does not change and the keys do nothing), then restarts with it. Your settings, sounds
 and prayer times stay. If the download fails, nothing changes and the update stays offered.
 
-**Firmware Version** on the web page shows the installed version, for example `3.0.0 (latest)`,
-`3.0.0 (3.0.1 available)` or `3.0.0 (installing 3.0.1 failed, try again)`. ESPHome's own **Firmware** entry shows
+**Firmware Version** on the web page shows the installed version, for example `4.0.0 (latest)`,
+`4.0.0 (4.0.1 available)` or `4.0.0 (installing 4.0.1 failed, try again)`. ESPHome's own **Firmware** entry shows
 `UNKNOWN` until a check has succeeded once; that needs a published release and internet.
