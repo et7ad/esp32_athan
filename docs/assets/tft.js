@@ -42,7 +42,7 @@ const SYM = {   // the code points of tft_theme.h, by their Material Symbols nam
   UPGRADE: 'upgrade', BLUETOOTH: 'bluetooth', HOTSPOT: 'wifi_tethering', POWER: 'power_settings_new',
 };
 const ELLIPSIS = '…';
-const VERSION = '4.0.0';
+const VERSION = '4.0.1';
 
 function blend(a, b, t) {   // tft::blend: a where t = 1
   const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));

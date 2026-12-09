@@ -136,7 +136,7 @@ radio stations, and what to do if your router keeps dropping the clock.
 | Understand the circuit board | [HARDWARE.md](HARDWARE.md), [max98357a_amplifier.md](max98357a_amplifier.md), [microcontroller_demand.md](microcontroller_demand.md) |
 | Read or write a prayer-time file | [prayertimes_specs.md](prayertimes_specs.md) |
 
-**Status:** firmware 4.0.0 runs on the breadboard prototype. The circuit board (`hardware/pcb/`) and its
+**Status:** firmware 4.0.1 runs on the breadboard prototype. The circuit board (`hardware/pcb/`) and its
 3D-printed case (`hardware/enclosure/`) are designed.
 
 ## Repository layout

@@ -18,7 +18,7 @@
 substitutions:
   device_name: athan
   friendly_name: Athan
-  project_version: "4.0.0"
+  project_version: "4.0.1"
   # This repository's docs/ folder over HTTPS (lists, stations, yearly prayer files)
   data_url: "https://raw.githubusercontent.com/et7ad/esp32_athan/main/docs"
   # Firmware updates: manifest attached to the latest GitHub Release (scripts/make_release_manifest.py). Each display
@@ -261,6 +261,10 @@ ota:
 http_request:
   verify_ssl: true
   timeout: 20s
+  # The update check and install follow GitHub's release links to a signed download link of about 900 characters.
+  # ESP-IDF writes the request line into this buffer and fails ("Out of buffer") when it does not fit: at the default
+  # 512 bytes no update was ever found.
+  buffer_size_tx: 2048
 
 update:
   - platform: http_request
